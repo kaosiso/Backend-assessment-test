@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ report.title }}</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 2rem;
+        background: #f3f4f6;
+        color: #1f2937;
+      }
+
+      .report {
+        max-width: 860px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      /* header */
+      .report-header {
+        background: #1e3a5f;
+        color: #ffffff;
+        padding: 2rem 2.5rem;
+      }
+      .report-header h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+      .report-header .meta {
+        font-size: 0.875rem;
+        opacity: 0.8;
+      }
+
+      /* body */
+      .report-body {
+        padding: 2rem 2.5rem;
+      }
+
+      /* company info block */
+      .company-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem 2rem;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 4px;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .company-info dt {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #6b7280;
+        margin-bottom: 0.125rem;
+      }
+      .company-info dd {
+        margin: 0 0 0.75rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      section {
+        margin-bottom: 2rem;
+      }
+
+      section h2 {
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #1e3a5f;
+        border-bottom: 2px solid #1e3a5f;
+        padding-bottom: 0.375rem;
+        margin: 0 0 1rem;
+      }
+
+      section p {
+        margin: 0;
+        line-height: 1.7;
+        color: #374151;
+      }
+
+      ul.point-list {
+        margin: 0;
+        padding-left: 1.25rem;
+        list-style: disc;
+      }
+
+      ul.point-list li {
+        margin-bottom: 0.5rem;
+        line-height: 1.6;
+        color: #374151;
+      }
+
+      /* data table */
+      .metrics-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+      }
+
+      .metrics-table th,
+      .metrics-table td {
+        text-align: left;
+        padding: 0.625rem 1rem;
+        border: 1px solid #e5e7eb;
+      }
+
+      .metrics-table th {
+        background: #f3f4f6;
+        font-weight: 700;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #4b5563;
+      }
+
+      .metrics-table tr:nth-child(even) td {
+        background: #f9fafb;
+      }
+
+      .recommendation-box {
+        background: #eff6ff;
+        border-left: 4px solid #2563eb;
+        padding: 1rem 1.25rem;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .recommendation-box p {
+        margin: 0;
+        line-height: 1.7;
+        color: #1e40af;
+      }
+
+      .report-footer {
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+        padding: 1rem 2.5rem;
+        font-size: 0.8125rem;
+        color: #9ca3af;
+        text-align: right;
+      }
+    </style>
+  </head>
+
+  <body>
+    <article class="report">
+
+      <header class="report-header">
+        <h1>{{ report.title }}</h1>
+        <p class="meta">Prepared by {{ report.analyst_name }} &middot; {{ report.sector }}</p>
+      </header>
+
+      <div class="report-body">
+
+        <section>
+          <h2>Company Information</h2>
+          <dl class="company-info">
+            <div>
+              <dt>Company</dt>
+              <dd>{{ report.company_name }}</dd>
+            </div>
+            <div>
+              <dt>Ticker</dt>
+              <dd>{{ report.ticker }}</dd>
+            </div>
+            <div>
+              <dt>Sector</dt>
+              <dd>{{ report.sector }}</dd>
+            </div>
+            <div>
+              <dt>Analyst</dt>
+              <dd>{{ report.analyst_name }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Executive Summary</h2>
+          <p>{{ report.summary }}</p>
+        </section>
+
+        <section>
+          <h2>Key Points</h2>
+          <ul class="point-list">
+            {% for point in report.key_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section>
+          <h2>Risks</h2>
+          <ul class="point-list">
+            {% for risk in report.risks %}
+            <li>{{ risk }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section>
+          <h2>Recommendation</h2>
+          <div class="recommendation-box">
+            <p>{{ report.recommendation }}</p>
+          </div>
+        </section>
+
+        {% if report.metrics %}
+        <section>
+          <h2>Metrics</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for metric in report.metrics %}
+              <tr>
+                <td>{{ metric.name }}</td>
+                <td>{{ metric.value }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+        {% endif %}
+
+      </div>
+
+      <footer class="report-footer">
+        Generated at: {{ report.generated_at }}
+      </footer>
+
+    </article>
+  </body>
+</html>

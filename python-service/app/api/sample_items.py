@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.schemas.sample_item import SampleItemCreate, SampleItemRead
-from app.services.sample_item_service import create_sample_item, list_sample_items
+from app.services.sample_item import create_sample_item, list_sample_items
 
 router = APIRouter(prefix="/sample-items", tags=["sample-items"])
 
